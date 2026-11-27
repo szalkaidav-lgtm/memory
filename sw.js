@@ -1,4 +1,4 @@
-const CACHE_NAME = "gyogyszer-ora-v10";
+const CACHE_NAME = "gyogyszer-ora-v11";
 const ASSETS = [
   "./",
   "./index.html",
@@ -40,7 +40,15 @@ self.addEventListener("activate", (event) => {
 
 self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
-  const isSameOrigin = new URL(event.request.url).origin === self.location.origin;
+
+  const url = new URL(event.request.url);
+  if (url.protocol !== "http:" && url.protocol !== "https:") return;
+
+  const isSameOrigin = url.origin === self.location.origin;
+  const isLucideCdn = url.hostname === "unpkg.com";
+
+  // Sem böngésző-bővítményhez, sem GitHub API-hoz, sem Google-höz nem nyúlunk
+  if (!isSameOrigin && !isLucideCdn) return;
 
   event.respondWith(
     fetch(isSameOrigin ? event.request.url : event.request, isSameOrigin ? { cache: "no-cache" } : undefined)
