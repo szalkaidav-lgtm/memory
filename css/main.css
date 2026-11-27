@@ -126,7 +126,7 @@ html, body {
 @media (orientation: landscape) and (max-height: 520px) {
   .kijelzo-keret {
     padding:
-      max(10px, env(safe-area-inset-top))
+      max(12px, env(safe-area-inset-top))
       max(26px, env(safe-area-inset-right))
       max(12px, env(safe-area-inset-bottom))
       max(26px, env(safe-area-inset-left));
@@ -151,7 +151,7 @@ html, body {
   }
 
   .ido-blokk {
-    font-size: clamp(1.4rem, 6.5vh, 2.1rem);
+    font-size: clamp(1.6rem, 8.5vh, 3rem);
   }
 
   /* Balra óriási ikon, jobbra óriási szöveg */
