@@ -16,6 +16,12 @@ const THEMES = [
   { value: "theme-night", label: "Éjszaka (Fekete/Borostyán)" }
 ];
 
+const SUGGESTED_ICONS = [
+  "clock", "circle-check", "pill", "users", "house",
+  "sunrise", "sunset", "moon", "moon-star", "sun", "sun-dim",
+  "hand", "glasses", "ear", "heart-handshake", "info", "coffee", "bed"
+];
+
 const ICONS = [
   { value: "rest", label: "Óra" },
   { value: "pillCheck", label: "Pipa (Gyógyszer)" },
