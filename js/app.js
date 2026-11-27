@@ -12,13 +12,20 @@ let currentScheduleState = null;
 
 const scheduleService = new ScheduleService();
 
-const testController = createTestController(
-  () => updateScreen(),
-  async () => {
+const telemetry = new TelemetryService(() =>
+  currentScheduleState ? currentScheduleState.id : "init"
+);
+
+const testController = createTestController({
+  onTimeChange: () => updateScreen(),
+  onForceReloadSchedule: async () => {
     await scheduleService.syncFromServer();
     updateScreen();
-  }
-);
+  },
+  getDeviceId: () => telemetry.getDeviceId(),
+  setDeviceId: (id) => telemetry.setDeviceId(id),
+  onSendTestLog: () => telemetry.sendHeartbeat(true)
+});
 
 const ui = new UIRenderer(() => {
   if (currentTimeInfo && currentScheduleState) {
@@ -26,10 +33,6 @@ const ui = new UIRenderer(() => {
     updateScreen();
   }
 });
-
-const telemetry = new TelemetryService(() =>
-  currentScheduleState ? currentScheduleState.id : "init"
-);
 
 function updateScreen() {
   const now = testController.isActive()
@@ -65,12 +68,10 @@ function init() {
   testController.init();
   updateScreen();
 
-  // Induláskor csendben lekéri a friss schedule.json-t, majd rendszeresen ellenőrzi
   syncSchedule();
   setInterval(updateScreen, REFRESH_INTERVAL_MS);
   setInterval(syncSchedule, SCHEDULE_SYNC_INTERVAL_MS);
 
-  // Ha nincs tesztmódban, elindítja a Google Táblázat állapot-naplózást
   if (!testController.isActive()) {
     telemetry.start();
   }
