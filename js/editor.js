@@ -22,19 +22,14 @@ const SUGGESTED_ICONS = [
   "hand", "glasses", "ear", "heart-handshake", "info", "coffee", "bed"
 ];
 
-const ICONS = [
-  { value: "rest", label: "Óra" },
-  { value: "pillCheck", label: "Pipa (Gyógyszer)" },
-  { value: "club", label: "Közösség (Klub)" },
-  { value: "home", label: "Otthon" },
-  { value: "evening", label: "Naplemente (Este)" },
-  { value: "moon", label: "Hold (Éjszaka)" }
-];
-
 const GH_STORAGE_KEY = "emlekezteto_gh_settings";
 
 let scheduleData = null;
 let activeDayKey = "hetfo";
+
+function escapeAttr(str) {
+  return String(str ?? "").replace(/"/g, "&quot;");
+}
 
 function timeToMinutes(str) {
   const [h, m] = String(str || "00:00").split(":").map(Number);
@@ -104,7 +99,13 @@ function renderWindows() {
   const windows = scheduleData.days[activeDayKey] || [];
   validateDayWindows(windows);
 
-  listEl.innerHTML = windows.map((w, idx) => `
+  const datalistHtml = `
+    <datalist id="lucide-javaslatok">
+      ${SUGGESTED_ICONS.map(icon => `<option value="${icon}"></option>`).join("")}
+    </datalist>
+  `;
+
+  const rowsHtml = windows.map((w, idx) => `
     <div class="sav-elem" data-idx="${idx}">
       <div class="mezo">
         <label>Kezdés</label>
@@ -119,18 +120,18 @@ function renderWindows() {
         <select data-field="theme">
           ${THEMES.map(t => `<option value="${t.value}" ${t.value === w.theme ? "selected" : ""}>${t.label}</option>`).join("")}
         </select>
-      </div> 
+      </div>
       <div class="mezo">
         <label>Ikon neve (<a href="https://lucide.dev/icons/categories#accessibility" target="_blank">lista</a>)</label>
-        <input type="text" list="lucide-javaslatok" data-field="icon" value="${w.icon || "clock"}">
+        <input type="text" list="lucide-javaslatok" data-field="icon" value="${escapeAttr(w.icon || "clock")}">
       </div>
       <div class="mezo szeles">
         <label>Főcím (nagy betű)</label>
-        <input type="text" data-field="headline" value="${w.headline || ""}">
+        <input type="text" data-field="headline" value="${escapeAttr(w.headline)}">
       </div>
       <div class="mezo szeles">
         <label>Alcím (nyugtató mondat, jelen időben)</label>
-        <input type="text" data-field="subtext" value="${w.subtext || ""}">
+        <input type="text" data-field="subtext" value="${escapeAttr(w.subtext)}">
       </div>
       <div class="mezo">
         <label><input type="checkbox" data-field="isClubWindow" ${w.isClubWindow ? "checked" : ""}> Klubos sáv</label>
@@ -141,12 +142,14 @@ function renderWindows() {
     </div>
   `).join("");
 
+  listEl.innerHTML = datalistHtml + rowsHtml;
+
   listEl.querySelectorAll(".sav-elem").forEach(row => {
     const idx = Number(row.dataset.idx);
     row.querySelectorAll("[data-field]").forEach(input => {
       input.addEventListener("change", () => {
         const field = input.dataset.field;
-        windows[idx][field] = input.type === "checkbox" ? input.checked : input.value;
+        windows[idx][field] = input.type === "checkbox" ? input.checked : input.value.trim();
         if (field === "theme" && input.value === "theme-club") {
           windows[idx].isClubWindow = true;
         }
@@ -266,7 +269,7 @@ async function init() {
       start: "09:00",
       end: "10:00",
       theme: "theme-wait",
-      icon: "rest",
+      icon: "clock",
       headline: "MOST NINCS GYÓGYSZER",
       subtext: "Minden rendben van."
     });
@@ -306,8 +309,12 @@ async function init() {
   });
 
   document.getElementById("masolas-gomb").addEventListener("click", async () => {
-    await navigator.clipboard.writeText(JSON.stringify(scheduleData, null, 2));
-    alert("A kész schedule.json vágólapra másolva!");
+    try {
+      await navigator.clipboard.writeText(JSON.stringify(scheduleData, null, 2));
+      alert("A kész schedule.json vágólapra másolva!");
+    } catch {
+      alert("A vágólapra másolás sikertelen, használd a letöltés gombot.");
+    }
   });
 
   document.getElementById("gh-mentes-gomb").addEventListener("click", saveToGitHub);
