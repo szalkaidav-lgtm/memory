@@ -40,9 +40,10 @@ self.addEventListener("activate", (event) => {
 
 self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
+  const isSameOrigin = new URL(event.request.url).origin === self.location.origin;
 
   event.respondWith(
-    fetch(event.request.url, { cache: "no-cache" })
+    fetch(isSameOrigin ? event.request.url : event.request, isSameOrigin ? { cache: "no-cache" } : undefined)
       .then((response) => {
         if (response && response.ok) {
           const clone = response.clone();
