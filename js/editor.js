@@ -119,12 +119,10 @@ function renderWindows() {
         <select data-field="theme">
           ${THEMES.map(t => `<option value="${t.value}" ${t.value === w.theme ? "selected" : ""}>${t.label}</option>`).join("")}
         </select>
-      </div>
+      </div> 
       <div class="mezo">
-        <label>Ikon</label>
-        <select data-field="icon">
-          ${ICONS.map(i => `<option value="${i.value}" ${i.value === w.icon ? "selected" : ""}>${i.label}</option>`).join("")}
-        </select>
+        <label>Ikon neve (<a href="https://lucide.dev/icons/categories#accessibility" target="_blank">lista</a>)</label>
+        <input type="text" list="lucide-javaslatok" data-field="icon" value="${w.icon || "clock"}">
       </div>
       <div class="mezo szeles">
         <label>Főcím (nagy betű)</label>
