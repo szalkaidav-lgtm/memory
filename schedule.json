@@ -45,18 +45,18 @@
       },
       {
         "id": "klub_indulas",
-        "start": "08:00",
-        "end": "09:00",
+        "start": "07:00",
+        "end": "08:00",
         "theme": "theme-club",
         "icon": "club",
         "isClubWindow": true,
-        "headline": "MA KLUBNAP VAN",
-        "subtext": "Készülsz a klubba. Minden rendben van."
+        "headline": "MA KLUBNAP VAN, JÖNNEK ÉRTED",
+        "subtext": "Készülsz a klubba. Hívnak."
       },
       {
         "id": "nappal",
-        "start": "09:00",
-        "end": "19:00",
+        "start": "08:00",
+        "end": "11:30",
         "theme": "theme-wait",
         "icon": "rest",
         "headline": "MOST NINCS GYÓGYSZER",
@@ -64,12 +64,39 @@
       },
       {
         "id": "este_atmenet",
-        "start": "19:00",
+        "start": "18:30",
         "end": "20:00",
         "theme": "theme-evening",
         "icon": "evening",
         "headline": "ESTE VAN",
         "subtext": "Nyugodt este van. Készülődsz a pihenéshez."
+      },
+      {
+        "id": "sav_1795816562304",
+        "start": "11:30",
+        "end": "12:30",
+        "theme": "theme-meds",
+        "icon": "clock",
+        "headline": "EBÉD, VEDD BE A GYÓGYSZERT",
+        "subtext": "Minden rendben van."
+      },
+      {
+        "id": "sav_1795816568047",
+        "start": "12:30",
+        "end": "17:00",
+        "theme": "theme-wait",
+        "icon": "clock",
+        "headline": "MINDEN RENDBEN VAN.",
+        "subtext": "Most nincs gyógyszer."
+      },
+      {
+        "id": "sav_1795816576829",
+        "start": "17:00",
+        "end": "18:30",
+        "theme": "theme-wait",
+        "icon": "clock",
+        "headline": "KÉSZÍTSD A VACSORÁDAT",
+        "subtext": "Minden rendben van."
       }
     ],
     "kedd": [
@@ -103,18 +130,18 @@
       },
       {
         "id": "klub_indulas",
-        "start": "08:00",
-        "end": "09:00",
+        "start": "07:00",
+        "end": "08:00",
         "theme": "theme-club",
         "icon": "club",
         "isClubWindow": true,
-        "headline": "MA KLUBNAP VAN",
-        "subtext": "Készülsz a klubba. Minden rendben van."
+        "headline": "MA KLUBNAP VAN, JÖNNEK ÉRTED",
+        "subtext": "Készülsz a klubba. Hívnak."
       },
       {
         "id": "nappal",
-        "start": "09:00",
-        "end": "19:00",
+        "start": "08:00",
+        "end": "11:30",
         "theme": "theme-wait",
         "icon": "rest",
         "headline": "MOST NINCS GYÓGYSZER",
@@ -122,12 +149,39 @@
       },
       {
         "id": "este_atmenet",
-        "start": "19:00",
+        "start": "18:30",
         "end": "20:00",
         "theme": "theme-evening",
         "icon": "evening",
         "headline": "ESTE VAN",
         "subtext": "Nyugodt este van. Készülődsz a pihenéshez."
+      },
+      {
+        "id": "sav_1795816562304",
+        "start": "11:30",
+        "end": "12:30",
+        "theme": "theme-meds",
+        "icon": "clock",
+        "headline": "EBÉD, VEDD BE A GYÓGYSZERT",
+        "subtext": "Minden rendben van."
+      },
+      {
+        "id": "sav_1795816568047",
+        "start": "12:30",
+        "end": "17:00",
+        "theme": "theme-wait",
+        "icon": "clock",
+        "headline": "MINDEN RENDBEN VAN.",
+        "subtext": "Most nincs gyógyszer."
+      },
+      {
+        "id": "sav_1795816576829",
+        "start": "17:00",
+        "end": "18:30",
+        "theme": "theme-wait",
+        "icon": "clock",
+        "headline": "KÉSZÍTSD A VACSORÁDAT",
+        "subtext": "Minden rendben van."
       }
     ],
     "szerda": [
@@ -161,18 +215,18 @@
       },
       {
         "id": "klub_indulas",
-        "start": "08:00",
-        "end": "09:00",
+        "start": "07:00",
+        "end": "08:00",
         "theme": "theme-club",
         "icon": "club",
         "isClubWindow": true,
-        "headline": "MA KLUBNAP VAN",
-        "subtext": "Készülsz a klubba. Minden rendben van."
+        "headline": "MA KLUBNAP VAN, JÖNNEK ÉRTED",
+        "subtext": "Készülsz a klubba. Hívnak."
       },
       {
         "id": "nappal",
-        "start": "09:00",
-        "end": "19:00",
+        "start": "08:00",
+        "end": "11:30",
         "theme": "theme-wait",
         "icon": "rest",
         "headline": "MOST NINCS GYÓGYSZER",
@@ -180,12 +234,39 @@
       },
       {
         "id": "este_atmenet",
-        "start": "19:00",
+        "start": "18:30",
         "end": "20:00",
         "theme": "theme-evening",
         "icon": "evening",
         "headline": "ESTE VAN",
         "subtext": "Nyugodt este van. Készülődsz a pihenéshez."
+      },
+      {
+        "id": "sav_1795816562304",
+        "start": "11:30",
+        "end": "12:30",
+        "theme": "theme-meds",
+        "icon": "clock",
+        "headline": "EBÉD, VEDD BE A GYÓGYSZERT",
+        "subtext": "Minden rendben van."
+      },
+      {
+        "id": "sav_1795816568047",
+        "start": "12:30",
+        "end": "17:00",
+        "theme": "theme-wait",
+        "icon": "clock",
+        "headline": "MINDEN RENDBEN VAN.",
+        "subtext": "Most nincs gyógyszer."
+      },
+      {
+        "id": "sav_1795816576829",
+        "start": "17:00",
+        "end": "18:30",
+        "theme": "theme-wait",
+        "icon": "clock",
+        "headline": "KÉSZÍTSD A VACSORÁDAT",
+        "subtext": "Minden rendben van."
       }
     ],
     "csutortok": [
@@ -219,18 +300,18 @@
       },
       {
         "id": "klub_indulas",
-        "start": "08:00",
-        "end": "09:00",
+        "start": "07:00",
+        "end": "08:00",
         "theme": "theme-club",
         "icon": "club",
         "isClubWindow": true,
-        "headline": "MA KLUBNAP VAN",
-        "subtext": "Készülsz a klubba. Minden rendben van."
+        "headline": "MA KLUBNAP VAN, JÖNNEK ÉRTED",
+        "subtext": "Készülsz a klubba. Hívnak."
       },
       {
         "id": "nappal",
-        "start": "09:00",
-        "end": "19:00",
+        "start": "08:00",
+        "end": "11:30",
         "theme": "theme-wait",
         "icon": "rest",
         "headline": "MOST NINCS GYÓGYSZER",
@@ -238,12 +319,39 @@
       },
       {
         "id": "este_atmenet",
-        "start": "19:00",
+        "start": "18:30",
         "end": "20:00",
         "theme": "theme-evening",
         "icon": "evening",
         "headline": "ESTE VAN",
         "subtext": "Nyugodt este van. Készülődsz a pihenéshez."
+      },
+      {
+        "id": "sav_1795816562304",
+        "start": "11:30",
+        "end": "12:30",
+        "theme": "theme-meds",
+        "icon": "clock",
+        "headline": "EBÉD, VEDD BE A GYÓGYSZERT",
+        "subtext": "Minden rendben van."
+      },
+      {
+        "id": "sav_1795816568047",
+        "start": "12:30",
+        "end": "17:00",
+        "theme": "theme-wait",
+        "icon": "clock",
+        "headline": "MINDEN RENDBEN VAN.",
+        "subtext": "Most nincs gyógyszer."
+      },
+      {
+        "id": "sav_1795816576829",
+        "start": "17:00",
+        "end": "18:30",
+        "theme": "theme-wait",
+        "icon": "clock",
+        "headline": "KÉSZÍTSD A VACSORÁDAT",
+        "subtext": "Minden rendben van."
       }
     ],
     "pentek": [
@@ -277,18 +385,18 @@
       },
       {
         "id": "klub_indulas",
-        "start": "08:00",
-        "end": "09:00",
+        "start": "07:00",
+        "end": "08:00",
         "theme": "theme-club",
         "icon": "club",
         "isClubWindow": true,
-        "headline": "MA KLUBNAP VAN",
-        "subtext": "Készülsz a klubba. Minden rendben van."
+        "headline": "MA KLUBNAP VAN, JÖNNEK ÉRTED",
+        "subtext": "Készülsz a klubba. Hívnak."
       },
       {
         "id": "nappal",
-        "start": "09:00",
-        "end": "19:00",
+        "start": "08:00",
+        "end": "11:30",
         "theme": "theme-wait",
         "icon": "rest",
         "headline": "MOST NINCS GYÓGYSZER",
@@ -296,12 +404,39 @@
       },
       {
         "id": "este_atmenet",
-        "start": "19:00",
+        "start": "18:30",
         "end": "20:00",
         "theme": "theme-evening",
         "icon": "evening",
         "headline": "ESTE VAN",
         "subtext": "Nyugodt este van. Készülődsz a pihenéshez."
+      },
+      {
+        "id": "sav_1795816562304",
+        "start": "11:30",
+        "end": "12:30",
+        "theme": "theme-meds",
+        "icon": "clock",
+        "headline": "EBÉD, VEDD BE A GYÓGYSZERT",
+        "subtext": "Minden rendben van."
+      },
+      {
+        "id": "sav_1795816568047",
+        "start": "12:30",
+        "end": "17:00",
+        "theme": "theme-wait",
+        "icon": "clock",
+        "headline": "MINDEN RENDBEN VAN.",
+        "subtext": "Most nincs gyógyszer."
+      },
+      {
+        "id": "sav_1795816576829",
+        "start": "17:00",
+        "end": "18:30",
+        "theme": "theme-wait",
+        "icon": "clock",
+        "headline": "KÉSZÍTSD A VACSORÁDAT",
+        "subtext": "Minden rendben van."
       }
     ],
     "szombat": [
