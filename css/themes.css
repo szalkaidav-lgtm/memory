@@ -1,0 +1,73 @@
+/* ÉJSZAKA: Mélyfekete + meleg borostyán */
+body.theme-night {
+  background-color: #08090c;
+  color: #ffb74d;
+}
+body.theme-night .uzenet-doboz {
+  background-color: #11141a;
+  border-color: rgba(255, 183, 77, 0.35);
+}
+
+/* ESTI ÁTMENET: Meleg alkonyati kékesszürke + lágy krémsárga (felkészít az alvásra) */
+body.theme-evening {
+  background-color: #232142;
+  color: #fef3c7;
+}
+body.theme-evening .uzenet-doboz {
+  background-color: rgba(15, 14, 30, 0.45);
+  border-color: rgba(254, 243, 199, 0.35);
+}
+
+/* KLUBNAP: Barátságos türkiz/petrolzöld (jól elkülönül a gyógyszer-zöldtől és a kéktől is) */
+body.theme-club {
+  background-color: #115e59;
+  color: #ffffff;
+}
+body.theme-club .uzenet-doboz {
+  background-color: rgba(0, 0, 0, 0.22);
+  border-color: #5eead4;
+}
+
+/* GYÓGYSZERIDŐ: Erős kontrasztú zöld */
+body.theme-meds {
+  background-color: #14532d;
+  color: #ffffff;
+}
+body.theme-meds .uzenet-doboz {
+  background-color: rgba(0, 0, 0, 0.25);
+  border-color: #4ade80;
+}
+
+/* VÁRAKOZÁS / NYUGALOM: Alapszín + óránkénti finom világossági árnyalatok CSS-ben */
+body.theme-wait {
+  background-color: #1e3a5f;
+  color: #f8fafc;
+}
+body.theme-wait .uzenet-doboz {
+  background-color: rgba(10, 25, 47, 0.42);
+  border-color: rgba(248, 250, 252, 0.3);
+}
+
+/* Óránkénti színárnyalatok (kora reggel és este sötétebb, nappal világosabb) */
+body.theme-wait[data-hour="4"],
+body.theme-wait[data-hour="19"] { background-color: #132238; }
+
+body.theme-wait[data-hour="5"],
+body.theme-wait[data-hour="18"] { background-color: #172a46; }
+
+body.theme-wait[data-hour="6"],
+body.theme-wait[data-hour="17"] { background-color: #1b3358; }
+
+body.theme-wait[data-hour="7"],
+body.theme-wait[data-hour="8"],
+body.theme-wait[data-hour="16"] { background-color: #1e40af; }
+
+body.theme-wait[data-hour="9"],
+body.theme-wait[data-hour="15"] { background-color: #1d4ed8; }
+
+body.theme-wait[data-hour="10"],
+body.theme-wait[data-hour="11"],
+body.theme-wait[data-hour="13"],
+body.theme-wait[data-hour="14"] { background-color: #2563eb; }
+
+body.theme-wait[data-hour="12"] { background-color: #2b6cb0; }

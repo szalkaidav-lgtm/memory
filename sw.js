@@ -1,0 +1,55 @@
+const CACHE_NAME = "gyogyszer-ora-v6";
+const ASSETS = [
+  "./",
+  "./index.html",
+  "./manifest.json",
+  "./schedule.json",
+  "./icons/icon-192.png",
+  "./icons/icon-512.png",
+  "./css/main.css",
+  "./css/themes.css",
+  "./css/testMode.css",
+  "./js/app.js",
+  "./js/config.js",
+  "./js/timeService.js",
+  "./js/scheduleService.js",
+  "./js/scheduleEngine.js",
+  "./js/uiRenderer.js",
+  "./js/kioskGuard.js",
+  "./js/telemetryService.js",
+  "./js/testMode.js"
+];
+
+self.addEventListener("install", (event) => {
+  event.waitUntil(
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS))
+  );
+  self.skipWaiting();
+});
+
+self.addEventListener("activate", (event) => {
+  event.waitUntil(
+    caches.keys().then((keys) =>
+      Promise.all(
+        keys.filter((key) => key !== CACHE_NAME).map((key) => caches.delete(key))
+      )
+    )
+  );
+  self.clients.claim();
+});
+
+self.addEventListener("fetch", (event) => {
+  if (event.request.method !== "GET") return;
+
+  event.respondWith(
+    fetch(event.request.url, { cache: "no-cache" })
+      .then((response) => {
+        if (response && response.ok) {
+          const clone = response.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+        }
+        return response;
+      })
+      .catch(() => caches.match(event.request, { ignoreSearch: true }))
+  );
+});
