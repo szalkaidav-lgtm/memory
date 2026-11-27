@@ -43,15 +43,15 @@ html, body {
 }
 
 .nap {
-  font-size: clamp(1.4rem, 4.5vh, 2.8rem);
+  font-size: clamp(1.6rem, 5vh, 3rem);
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  opacity: 0.88;
+  opacity: 0.9;
 }
 
 .ido-blokk {
-  font-size: clamp(2rem, 8vh, 4.8rem);
+  font-size: clamp(2.3rem, 9vh, 5.2rem);
   font-weight: 800;
   line-height: 1.1;
 }
@@ -126,23 +126,25 @@ html, body {
 @media (orientation: landscape) and (max-height: 520px) {
   .kijelzo-keret {
     padding:
-      max(12px, env(safe-area-inset-top))
+      max(10px, env(safe-area-inset-top))
       max(26px, env(safe-area-inset-right))
       max(12px, env(safe-area-inset-bottom))
       max(26px, env(safe-area-inset-left));
     gap: 10px;
   }
 
-  /* Nap és óra egyetlen tiszta felső sorba */
+  /* Nap és óra egyetlen hangsúlyos, nagy betűs felső sorban */
   .fejlec {
     flex-direction: row;
+    flex-wrap: wrap;
     justify-content: center;
     align-items: baseline;
-    gap: clamp(10px, 2vw, 22px);
+    row-gap: 2px;
+    column-gap: clamp(10px, 2vw, 22px);
   }
 
   .nap {
-    font-size: clamp(1.3rem, 6vh, 1.9rem);
+    font-size: clamp(1.4rem, 7vh, 2.2rem);
   }
 
   .nap::after {
@@ -151,18 +153,18 @@ html, body {
   }
 
   .ido-blokk {
-    font-size: clamp(1.6rem, 8.5vh, 3rem);
+    font-size: clamp(1.85rem, 9.5vh, 2.8rem);
   }
 
-  /* Balra óriási ikon, jobbra óriási szöveg */
+  /* Balra óriási ikon, jobbra jól olvasható szöveg */
   .uzenet-doboz {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
     align-content: center;
     align-items: center;
     column-gap: clamp(20px, 4vw, 44px);
-    row-gap: 12px;
-    padding: clamp(16px, 4vh, 28px) clamp(22px, 4vw, 40px);
+    row-gap: 10px;
+    padding: clamp(14px, 3.5vh, 26px) clamp(22px, 4vw, 40px);
     border-radius: 22px;
     text-align: left;
     max-width: 100%;
@@ -177,23 +179,23 @@ html, body {
   }
 
   .ikon-tarolo svg {
-    width: clamp(68px, 22vh, 104px);
-    height: clamp(68px, 22vh, 104px);
+    width: clamp(64px, 20vh, 96px);
+    height: clamp(64px, 20vh, 96px);
   }
 
   .szoveg-blokk {
     grid-column: 2;
     align-items: flex-start;
-    gap: clamp(6px, 2vh, 14px);
+    gap: clamp(6px, 1.8vh, 12px);
   }
 
   .uzenet-focim {
-    font-size: clamp(2rem, 11vh, 3.4rem);
+    font-size: clamp(1.8rem, 10vh, 3.2rem);
     line-height: 1.1;
   }
 
   .uzenet-alcim {
-    font-size: clamp(1.25rem, 6.5vh, 2rem);
+    font-size: clamp(1.2rem, 6vh, 1.9rem);
     line-height: 1.25;
     max-width: none;
   }
@@ -202,7 +204,7 @@ html, body {
     grid-column: 2;
     justify-self: start;
     margin-top: 4px;
-    padding: 10px 22px;
-    font-size: clamp(1.1rem, 5vh, 1.5rem);
+    padding: 8px 20px;
+    font-size: clamp(1.05rem, 4.8vh, 1.45rem);
   }
 }
