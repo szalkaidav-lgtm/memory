@@ -27,16 +27,16 @@
       {
         "id": "kora_reggel",
         "start": "04:00",
-        "end": "07:00",
+        "end": "05:00",
         "theme": "theme-wait",
         "icon": "rest",
-        "headline": "JÓ REGGELT",
+        "headline": "MÉG KORÁN VAN, PIHENJ KICSIT",
         "subtext": "Most nincs gyógyszer. Minden rendben van."
       },
       {
         "id": "reggeli_gyogyszer",
-        "start": "07:00",
-        "end": "08:00",
+        "start": "05:00",
+        "end": "07:00",
         "theme": "theme-meds",
         "icon": "pillCheck",
         "canAcknowledge": true,
@@ -85,16 +85,16 @@
       {
         "id": "kora_reggel",
         "start": "04:00",
-        "end": "07:00",
+        "end": "05:00",
         "theme": "theme-wait",
         "icon": "rest",
-        "headline": "JÓ REGGELT",
+        "headline": "MÉG KORÁN VAN, PIHENJ KICSIT",
         "subtext": "Most nincs gyógyszer. Minden rendben van."
       },
       {
         "id": "reggeli_gyogyszer",
-        "start": "07:00",
-        "end": "08:00",
+        "start": "05:00",
+        "end": "07:00",
         "theme": "theme-meds",
         "icon": "pillCheck",
         "canAcknowledge": true,
@@ -143,16 +143,16 @@
       {
         "id": "kora_reggel",
         "start": "04:00",
-        "end": "07:00",
+        "end": "05:00",
         "theme": "theme-wait",
         "icon": "rest",
-        "headline": "JÓ REGGELT",
+        "headline": "MÉG KORÁN VAN, PIHENJ KICSIT",
         "subtext": "Most nincs gyógyszer. Minden rendben van."
       },
       {
         "id": "reggeli_gyogyszer",
-        "start": "07:00",
-        "end": "08:00",
+        "start": "05:00",
+        "end": "07:00",
         "theme": "theme-meds",
         "icon": "pillCheck",
         "canAcknowledge": true,
@@ -201,16 +201,16 @@
       {
         "id": "kora_reggel",
         "start": "04:00",
-        "end": "07:00",
+        "end": "05:00",
         "theme": "theme-wait",
         "icon": "rest",
-        "headline": "JÓ REGGELT",
+        "headline": "MÉG KORÁN VAN, PIHENJ KICSIT",
         "subtext": "Most nincs gyógyszer. Minden rendben van."
       },
       {
         "id": "reggeli_gyogyszer",
-        "start": "07:00",
-        "end": "08:00",
+        "start": "05:00",
+        "end": "07:00",
         "theme": "theme-meds",
         "icon": "pillCheck",
         "canAcknowledge": true,
@@ -259,16 +259,16 @@
       {
         "id": "kora_reggel",
         "start": "04:00",
-        "end": "07:00",
+        "end": "05:00",
         "theme": "theme-wait",
         "icon": "rest",
-        "headline": "JÓ REGGELT",
+        "headline": "MÉG KORÁN VAN, PIHENJ KICSIT",
         "subtext": "Most nincs gyógyszer. Minden rendben van."
       },
       {
         "id": "reggeli_gyogyszer",
-        "start": "07:00",
-        "end": "08:00",
+        "start": "05:00",
+        "end": "07:00",
         "theme": "theme-meds",
         "icon": "pillCheck",
         "canAcknowledge": true,
@@ -308,7 +308,7 @@
       {
         "id": "ejszaka",
         "start": "20:00",
-        "end": "04:00",
+        "end": "05:00",
         "theme": "theme-night",
         "icon": "moon",
         "headline": "ÉJSZAKA VAN, ALUDJ NYUGODTAN",
@@ -316,17 +316,17 @@
       },
       {
         "id": "kora_reggel",
-        "start": "04:00",
+        "start": "05:00",
         "end": "07:00",
         "theme": "theme-wait",
         "icon": "rest",
-        "headline": "JÓ REGGELT",
-        "subtext": "Ma szombat van. Itthon pihensz."
+        "headline": "MÉG KORÁN VAN, PIHENJ KICSIT",
+        "subtext": "Ma szombat van. Itthon pihensz. Nincsen Kubb."
       },
       {
         "id": "reggeli_gyogyszer",
         "start": "07:00",
-        "end": "08:30",
+        "end": "09:00",
         "theme": "theme-meds",
         "icon": "pillCheck",
         "canAcknowledge": true,
@@ -335,8 +335,8 @@
       },
       {
         "id": "hetvege_reggel",
-        "start": "08:30",
-        "end": "10:00",
+        "start": "09:00",
+        "end": "11:30",
         "theme": "theme-wait",
         "icon": "home",
         "headline": "MA SZOMBAT VAN",
@@ -344,21 +344,39 @@
       },
       {
         "id": "nappal",
-        "start": "10:00",
-        "end": "19:00",
-        "theme": "theme-wait",
-        "icon": "rest",
-        "headline": "MOST NINCS GYÓGYSZER",
+        "start": "11:30",
+        "end": "12:30",
+        "theme": "theme-meds",
+        "icon": "pillCheck",
+        "headline": "EBÉD, VEDD BE A GYÓGYSZERT",
         "subtext": "Minden rendben van."
       },
       {
         "id": "este_atmenet",
-        "start": "19:00",
+        "start": "18:30",
         "end": "20:00",
         "theme": "theme-evening",
         "icon": "evening",
         "headline": "ESTE VAN",
         "subtext": "Nyugodt este van. Készülődsz a pihenéshez."
+      },
+      {
+        "id": "sav_1795815709113",
+        "start": "12:30",
+        "end": "17:00",
+        "theme": "theme-wait",
+        "icon": "house-heart",
+        "headline": "MA SZOMBAT VAN",
+        "subtext": "Minden rendben van."
+      },
+      {
+        "id": "sav_1795815814969",
+        "start": "17:00",
+        "end": "18:30",
+        "theme": "theme-wait",
+        "icon": "clock",
+        "headline": "KÉSZÍTSD A VACSORÁDAT",
+        "subtext": "Minden rendben van."
       }
     ],
     "vasarnap": [
