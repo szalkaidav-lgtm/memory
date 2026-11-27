@@ -1,6 +1,12 @@
 import { TEST_MODE } from './config.js';
 
-export function createTestController(onTimeChange, onForceReloadSchedule) {
+export function createTestController({
+  onTimeChange,
+  onForceReloadSchedule,
+  getDeviceId,
+  setDeviceId,
+  onSendTestLog
+}) {
   const urlParams = new URLSearchParams(window.location.search);
   const activeByUrl = TEST_MODE.allowUrlParam && urlParams.get("teszt") === "1";
   const isEnabled = Boolean(TEST_MODE.enabled || activeByUrl);
@@ -30,9 +36,7 @@ export function createTestController(onTimeChange, onForceReloadSchedule) {
       Object.keys(localStorage)
         .filter((k) => k.startsWith("med_ack_"))
         .forEach((k) => localStorage.removeItem(k));
-    } catch (e) {
-      console.warn("Hiba:", e);
-    }
+    } catch {}
   }
 
   function getHalfHourSlot(date) {
@@ -50,16 +54,17 @@ export function createTestController(onTimeChange, onForceReloadSchedule) {
     const days = ["Vasárnap", "Hétfő", "Kedd", "Szerda", "Csütörtök", "Péntek", "Szombat"];
     const h = String(date.getHours()).padStart(2, "0");
     const m = String(date.getMinutes()).padStart(2, "0");
-    return `TESZT ÜZEMMÓD • ${formatDateInput(date)} (${days[date.getDay()]}), ${h}:${m}`;
+    return `TESZT • ${formatDateInput(date)} (${days[date.getDay()]}), ${h}:${m}`;
   }
 
   function init() {
+    const currentId = getDeviceId ? getDeviceId() : "ESZK-TESZT";
     const panel = document.createElement("aside");
     panel.className = "teszt-panel";
     panel.innerHTML = `
       <div class="teszt-fejlec">
         <span class="teszt-jelveny" id="teszt-statusz">${formatStatus(simulatedDate)}</span>
-        <div style="display:flex; gap:6px;">
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
           <button type="button" class="teszt-gomb" id="teszt-json-frissit">JSON frissítése</button>
           <button type="button" class="teszt-gomb" id="teszt-min-gomb">Elrejtés / Mutatás</button>
         </div>
@@ -73,14 +78,21 @@ export function createTestController(onTimeChange, onForceReloadSchedule) {
           <button type="button" class="teszt-gomb kiemelt" id="teszt-play">▶ 24 órás lejátszás</button>
         </div>
         <div class="teszt-sor">
-          <button type="button" class="teszt-gomb" data-h="23" data-m="0">23:00 (Éjjel)</button>
-          <button type="button" class="teszt-gomb" data-h="4" data-m="0">04:00 (Kelés)</button>
-          <button type="button" class="teszt-gomb" data-h="7" data-m="0">07:00 (Gyógyszer)</button>
-          <button type="button" class="teszt-gomb" data-h="8" data-m="0">08:00 (Klub)</button>
-          <button type="button" class="teszt-gomb" data-h="12" data-m="0">12:00 (Dél)</button>
-          <button type="button" class="teszt-gomb" data-h="19" data-m="0">19:00 (Este)</button>
+          <button type="button" class="teszt-gomb" data-h="23" data-m="0">23:00</button>
+          <button type="button" class="teszt-gomb" data-h="4" data-m="0">04:00</button>
+          <button type="button" class="teszt-gomb" data-h="7" data-m="0">07:00</button>
+          <button type="button" class="teszt-gomb" data-h="8" data-m="0">08:00</button>
+          <button type="button" class="teszt-gomb" data-h="12" data-m="0">12:00</button>
+          <button type="button" class="teszt-gomb" data-h="19" data-m="0">19:00</button>
           <button type="button" class="teszt-gomb veszely" id="teszt-ack-torles">Nyugtázás törlése</button>
           <button type="button" class="teszt-gomb" id="teszt-valos">Valós idő</button>
+        </div>
+        <div class="teszt-sor" style="border-top:1px solid rgba(255,255,255,0.15); padding-top:8px;">
+          <label style="font-size:0.85rem;">Eszköz ID:
+            <input type="text" id="teszt-eszk-id" class="teszt-gomb" style="width:140px;" value="${currentId}">
+          </label>
+          <button type="button" class="teszt-gomb kiemelt" id="teszt-log-kuldes">Google Log tesztküldése</button>
+          <span id="teszt-log-visszajelzes" style="font-size:0.85rem; color:#93c5fd;"></span>
         </div>
       </div>
     `;
@@ -90,6 +102,8 @@ export function createTestController(onTimeChange, onForceReloadSchedule) {
     const sliderEl = panel.querySelector("#teszt-csuszka");
     const dateEl = panel.querySelector("#teszt-datum");
     const playBtn = panel.querySelector("#teszt-play");
+    const devIdInput = panel.querySelector("#teszt-eszk-id");
+    const logFeedbackEl = panel.querySelector("#teszt-log-visszajelzes");
 
     const syncUI = () => {
       sliderEl.value = getHalfHourSlot(simulatedDate);
@@ -165,6 +179,19 @@ export function createTestController(onTimeChange, onForceReloadSchedule) {
       stopAutoPlay(playBtn);
       simulatedDate = new Date();
       syncUI();
+    });
+
+    devIdInput.addEventListener("change", () => {
+      if (setDeviceId) setDeviceId(devIdInput.value);
+    });
+
+    panel.querySelector("#teszt-log-kuldes").addEventListener("click", async () => {
+      if (setDeviceId) setDeviceId(devIdInput.value);
+      logFeedbackEl.textContent = "Küldés...";
+      if (onSendTestLog) {
+        const res = await onSendTestLog();
+        logFeedbackEl.textContent = res.message;
+      }
     });
   }
 
