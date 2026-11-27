@@ -15,60 +15,408 @@
   },
   "days": {
     "hetfo": [
-      { "id": "ejszaka", "start": "20:00", "end": "04:00", "theme": "theme-night", "icon": "moon", "headline": "ALUDJ NYUGODTAN", "subtext": "Éjszaka van, mindenki alszik." },
-      { "id": "kora_reggel", "start": "04:00", "end": "07:00", "theme": "theme-wait", "icon": "rest", "headline": "JÓ REGGELT", "subtext": "Most nincs gyógyszer. Minden rendben van." },
-      { "id": "reggeli_gyogyszer", "start": "07:00", "end": "08:00", "theme": "theme-meds", "icon": "pillCheck", "canAcknowledge": true, "headline": "REGGELI GYÓGYSZER", "subtext": "Nézd meg a rekeszt! Ha benne van, vedd be." },
-      { "id": "klub_indulas", "start": "08:00", "end": "09:00", "theme": "theme-club", "icon": "club", "isClubWindow": true, "headline": "MA KLUBNAP VAN", "subtext": "Készülsz a klubba. Minden rendben van." },
-      { "id": "nappal", "start": "09:00", "end": "19:00", "theme": "theme-wait", "icon": "rest", "headline": "MOST NINCS GYÓGYSZER", "subtext": "Minden rendben van." },
-      { "id": "este_atmenet", "start": "19:00", "end": "20:00", "theme": "theme-evening", "icon": "evening", "headline": "ESTE VAN", "subtext": "Nyugodt este van. Készülődsz a pihenéshez." }
+      {
+        "id": "ejszaka",
+        "start": "20:00",
+        "end": "04:00",
+        "theme": "theme-night",
+        "icon": "moon",
+        "headline": "ALUDJ NYUGODTAN",
+        "subtext": "Éjszaka van, mindenki alszik."
+      },
+      {
+        "id": "kora_reggel",
+        "start": "04:00",
+        "end": "07:00",
+        "theme": "theme-wait",
+        "icon": "rest",
+        "headline": "JÓ REGGELT",
+        "subtext": "Most nincs gyógyszer. Minden rendben van."
+      },
+      {
+        "id": "reggeli_gyogyszer",
+        "start": "07:00",
+        "end": "08:00",
+        "theme": "theme-meds",
+        "icon": "pillCheck",
+        "canAcknowledge": true,
+        "headline": "REGGELI GYÓGYSZER",
+        "subtext": "Nézd meg a rekeszt! Ha benne van, vedd be."
+      },
+      {
+        "id": "klub_indulas",
+        "start": "08:00",
+        "end": "09:00",
+        "theme": "theme-club",
+        "icon": "club",
+        "isClubWindow": true,
+        "headline": "MA KLUBNAP VAN",
+        "subtext": "Készülsz a klubba. Minden rendben van."
+      },
+      {
+        "id": "nappal",
+        "start": "09:00",
+        "end": "19:00",
+        "theme": "theme-wait",
+        "icon": "rest",
+        "headline": "MOST NINCS GYÓGYSZER",
+        "subtext": "Minden rendben van."
+      },
+      {
+        "id": "este_atmenet",
+        "start": "19:00",
+        "end": "20:00",
+        "theme": "theme-evening",
+        "icon": "evening",
+        "headline": "ESTE VAN",
+        "subtext": "Nyugodt este van. Készülődsz a pihenéshez."
+      }
     ],
     "kedd": [
-      { "id": "ejszaka", "start": "20:00", "end": "04:00", "theme": "theme-night", "icon": "moon", "headline": "ALUDJ NYUGODTAN", "subtext": "Éjszaka van, mindenki alszik." },
-      { "id": "kora_reggel", "start": "04:00", "end": "07:00", "theme": "theme-wait", "icon": "rest", "headline": "JÓ REGGELT", "subtext": "Most nincs gyógyszer. Minden rendben van." },
-      { "id": "reggeli_gyogyszer", "start": "07:00", "end": "08:00", "theme": "theme-meds", "icon": "pillCheck", "canAcknowledge": true, "headline": "REGGELI GYÓGYSZER", "subtext": "Nézd meg a rekeszt! Ha benne van, vedd be." },
-      { "id": "klub_indulas", "start": "08:00", "end": "09:00", "theme": "theme-club", "icon": "club", "isClubWindow": true, "headline": "MA KLUBNAP VAN", "subtext": "Készülsz a klubba. Minden rendben van." },
-      { "id": "nappal", "start": "09:00", "end": "19:00", "theme": "theme-wait", "icon": "rest", "headline": "MOST NINCS GYÓGYSZER", "subtext": "Minden rendben van." },
-      { "id": "este_atmenet", "start": "19:00", "end": "20:00", "theme": "theme-evening", "icon": "evening", "headline": "ESTE VAN", "subtext": "Nyugodt este van. Készülődsz a pihenéshez." }
+      {
+        "id": "ejszaka",
+        "start": "20:00",
+        "end": "04:00",
+        "theme": "theme-night",
+        "icon": "moon",
+        "headline": "ALUDJ NYUGODTAN",
+        "subtext": "Éjszaka van, mindenki alszik."
+      },
+      {
+        "id": "kora_reggel",
+        "start": "04:00",
+        "end": "07:00",
+        "theme": "theme-wait",
+        "icon": "rest",
+        "headline": "JÓ REGGELT",
+        "subtext": "Most nincs gyógyszer. Minden rendben van."
+      },
+      {
+        "id": "reggeli_gyogyszer",
+        "start": "07:00",
+        "end": "08:00",
+        "theme": "theme-meds",
+        "icon": "pillCheck",
+        "canAcknowledge": true,
+        "headline": "REGGELI GYÓGYSZER",
+        "subtext": "Nézd meg a rekeszt! Ha benne van, vedd be."
+      },
+      {
+        "id": "klub_indulas",
+        "start": "08:00",
+        "end": "09:00",
+        "theme": "theme-club",
+        "icon": "club",
+        "isClubWindow": true,
+        "headline": "MA KLUBNAP VAN",
+        "subtext": "Készülsz a klubba. Minden rendben van."
+      },
+      {
+        "id": "nappal",
+        "start": "09:00",
+        "end": "19:00",
+        "theme": "theme-wait",
+        "icon": "rest",
+        "headline": "MOST NINCS GYÓGYSZER",
+        "subtext": "Minden rendben van."
+      },
+      {
+        "id": "este_atmenet",
+        "start": "19:00",
+        "end": "20:00",
+        "theme": "theme-evening",
+        "icon": "evening",
+        "headline": "ESTE VAN",
+        "subtext": "Nyugodt este van. Készülődsz a pihenéshez."
+      }
     ],
     "szerda": [
-      { "id": "ejszaka", "start": "20:00", "end": "04:00", "theme": "theme-night", "icon": "moon", "headline": "ALUDJ NYUGODTAN", "subtext": "Éjszaka van, mindenki alszik." },
-      { "id": "kora_reggel", "start": "04:00", "end": "07:00", "theme": "theme-wait", "icon": "rest", "headline": "JÓ REGGELT", "subtext": "Most nincs gyógyszer. Minden rendben van." },
-      { "id": "reggeli_gyogyszer", "start": "07:00", "end": "08:00", "theme": "theme-meds", "icon": "pillCheck", "canAcknowledge": true, "headline": "REGGELI GYÓGYSZER", "subtext": "Nézd meg a rekeszt! Ha benne van, vedd be." },
-      { "id": "klub_indulas", "start": "08:00", "end": "09:00", "theme": "theme-club", "icon": "club", "isClubWindow": true, "headline": "MA KLUBNAP VAN", "subtext": "Készülsz a klubba. Minden rendben van." },
-      { "id": "nappal", "start": "09:00", "end": "19:00", "theme": "theme-wait", "icon": "rest", "headline": "MOST NINCS GYÓGYSZER", "subtext": "Minden rendben van." },
-      { "id": "este_atmenet", "start": "19:00", "end": "20:00", "theme": "theme-evening", "icon": "evening", "headline": "ESTE VAN", "subtext": "Nyugodt este van. Készülődsz a pihenéshez." }
+      {
+        "id": "ejszaka",
+        "start": "20:00",
+        "end": "04:00",
+        "theme": "theme-night",
+        "icon": "moon",
+        "headline": "ALUDJ NYUGODTAN",
+        "subtext": "Éjszaka van, mindenki alszik."
+      },
+      {
+        "id": "kora_reggel",
+        "start": "04:00",
+        "end": "07:00",
+        "theme": "theme-wait",
+        "icon": "rest",
+        "headline": "JÓ REGGELT",
+        "subtext": "Most nincs gyógyszer. Minden rendben van."
+      },
+      {
+        "id": "reggeli_gyogyszer",
+        "start": "07:00",
+        "end": "08:00",
+        "theme": "theme-meds",
+        "icon": "pillCheck",
+        "canAcknowledge": true,
+        "headline": "REGGELI GYÓGYSZER",
+        "subtext": "Nézd meg a rekeszt! Ha benne van, vedd be."
+      },
+      {
+        "id": "klub_indulas",
+        "start": "08:00",
+        "end": "09:00",
+        "theme": "theme-club",
+        "icon": "club",
+        "isClubWindow": true,
+        "headline": "MA KLUBNAP VAN",
+        "subtext": "Készülsz a klubba. Minden rendben van."
+      },
+      {
+        "id": "nappal",
+        "start": "09:00",
+        "end": "19:00",
+        "theme": "theme-wait",
+        "icon": "rest",
+        "headline": "MOST NINCS GYÓGYSZER",
+        "subtext": "Minden rendben van."
+      },
+      {
+        "id": "este_atmenet",
+        "start": "19:00",
+        "end": "20:00",
+        "theme": "theme-evening",
+        "icon": "evening",
+        "headline": "ESTE VAN",
+        "subtext": "Nyugodt este van. Készülődsz a pihenéshez."
+      }
     ],
     "csutortok": [
-      { "id": "ejszaka", "start": "20:00", "end": "04:00", "theme": "theme-night", "icon": "moon", "headline": "ALUDJ NYUGODTAN", "subtext": "Éjszaka van, mindenki alszik." },
-      { "id": "kora_reggel", "start": "04:00", "end": "07:00", "theme": "theme-wait", "icon": "rest", "headline": "JÓ REGGELT", "subtext": "Most nincs gyógyszer. Minden rendben van." },
-      { "id": "reggeli_gyogyszer", "start": "07:00", "end": "08:00", "theme": "theme-meds", "icon": "pillCheck", "canAcknowledge": true, "headline": "REGGELI GYÓGYSZER", "subtext": "Nézd meg a rekeszt! Ha benne van, vedd be." },
-      { "id": "klub_indulas", "start": "08:00", "end": "09:00", "theme": "theme-club", "icon": "club", "isClubWindow": true, "headline": "MA KLUBNAP VAN", "subtext": "Készülsz a klubba. Minden rendben van." },
-      { "id": "nappal", "start": "09:00", "end": "19:00", "theme": "theme-wait", "icon": "rest", "headline": "MOST NINCS GYÓGYSZER", "subtext": "Minden rendben van." },
-      { "id": "este_atmenet", "start": "19:00", "end": "20:00", "theme": "theme-evening", "icon": "evening", "headline": "ESTE VAN", "subtext": "Nyugodt este van. Készülődsz a pihenéshez." }
+      {
+        "id": "ejszaka",
+        "start": "20:00",
+        "end": "04:00",
+        "theme": "theme-night",
+        "icon": "moon",
+        "headline": "ALUDJ NYUGODTAN",
+        "subtext": "Éjszaka van, mindenki alszik."
+      },
+      {
+        "id": "kora_reggel",
+        "start": "04:00",
+        "end": "07:00",
+        "theme": "theme-wait",
+        "icon": "rest",
+        "headline": "JÓ REGGELT",
+        "subtext": "Most nincs gyógyszer. Minden rendben van."
+      },
+      {
+        "id": "reggeli_gyogyszer",
+        "start": "07:00",
+        "end": "08:00",
+        "theme": "theme-meds",
+        "icon": "pillCheck",
+        "canAcknowledge": true,
+        "headline": "REGGELI GYÓGYSZER",
+        "subtext": "Nézd meg a rekeszt! Ha benne van, vedd be."
+      },
+      {
+        "id": "klub_indulas",
+        "start": "08:00",
+        "end": "09:00",
+        "theme": "theme-club",
+        "icon": "club",
+        "isClubWindow": true,
+        "headline": "MA KLUBNAP VAN",
+        "subtext": "Készülsz a klubba. Minden rendben van."
+      },
+      {
+        "id": "nappal",
+        "start": "09:00",
+        "end": "19:00",
+        "theme": "theme-wait",
+        "icon": "rest",
+        "headline": "MOST NINCS GYÓGYSZER",
+        "subtext": "Minden rendben van."
+      },
+      {
+        "id": "este_atmenet",
+        "start": "19:00",
+        "end": "20:00",
+        "theme": "theme-evening",
+        "icon": "evening",
+        "headline": "ESTE VAN",
+        "subtext": "Nyugodt este van. Készülődsz a pihenéshez."
+      }
     ],
     "pentek": [
-      { "id": "ejszaka", "start": "20:00", "end": "04:00", "theme": "theme-night", "icon": "moon", "headline": "ALUDJ NYUGODTAN", "subtext": "Éjszaka van, mindenki alszik." },
-      { "id": "kora_reggel", "start": "04:00", "end": "07:00", "theme": "theme-wait", "icon": "rest", "headline": "JÓ REGGELT", "subtext": "Most nincs gyógyszer. Minden rendben van." },
-      { "id": "reggeli_gyogyszer", "start": "07:00", "end": "08:00", "theme": "theme-meds", "icon": "pillCheck", "canAcknowledge": true, "headline": "REGGELI GYÓGYSZER", "subtext": "Nézd meg a rekeszt! Ha benne van, vedd be." },
-      { "id": "klub_indulas", "start": "08:00", "end": "09:00", "theme": "theme-club", "icon": "club", "isClubWindow": true, "headline": "MA KLUBNAP VAN", "subtext": "Készülsz a klubba. Minden rendben van." },
-      { "id": "nappal", "start": "09:00", "end": "19:00", "theme": "theme-wait", "icon": "rest", "headline": "MOST NINCS GYÓGYSZER", "subtext": "Minden rendben van." },
-      { "id": "este_atmenet", "start": "19:00", "end": "20:00", "theme": "theme-evening", "icon": "evening", "headline": "ESTE VAN", "subtext": "Nyugodt este van. Készülődsz a pihenéshez." }
+      {
+        "id": "ejszaka",
+        "start": "20:00",
+        "end": "04:00",
+        "theme": "theme-night",
+        "icon": "moon",
+        "headline": "ALUDJ NYUGODTAN",
+        "subtext": "Éjszaka van, mindenki alszik."
+      },
+      {
+        "id": "kora_reggel",
+        "start": "04:00",
+        "end": "07:00",
+        "theme": "theme-wait",
+        "icon": "rest",
+        "headline": "JÓ REGGELT",
+        "subtext": "Most nincs gyógyszer. Minden rendben van."
+      },
+      {
+        "id": "reggeli_gyogyszer",
+        "start": "07:00",
+        "end": "08:00",
+        "theme": "theme-meds",
+        "icon": "pillCheck",
+        "canAcknowledge": true,
+        "headline": "REGGELI GYÓGYSZER",
+        "subtext": "Nézd meg a rekeszt! Ha benne van, vedd be."
+      },
+      {
+        "id": "klub_indulas",
+        "start": "08:00",
+        "end": "09:00",
+        "theme": "theme-club",
+        "icon": "club",
+        "isClubWindow": true,
+        "headline": "MA KLUBNAP VAN",
+        "subtext": "Készülsz a klubba. Minden rendben van."
+      },
+      {
+        "id": "nappal",
+        "start": "09:00",
+        "end": "19:00",
+        "theme": "theme-wait",
+        "icon": "rest",
+        "headline": "MOST NINCS GYÓGYSZER",
+        "subtext": "Minden rendben van."
+      },
+      {
+        "id": "este_atmenet",
+        "start": "19:00",
+        "end": "20:00",
+        "theme": "theme-evening",
+        "icon": "evening",
+        "headline": "ESTE VAN",
+        "subtext": "Nyugodt este van. Készülődsz a pihenéshez."
+      }
     ],
     "szombat": [
-      { "id": "ejszaka", "start": "20:00", "end": "04:00", "theme": "theme-night", "icon": "moon", "headline": "ALUDJ NYUGODTAN", "subtext": "Éjszaka van, mindenki alszik." },
-      { "id": "kora_reggel", "start": "04:00", "end": "07:00", "theme": "theme-wait", "icon": "rest", "headline": "JÓ REGGELT", "subtext": "Ma szombat van. Itthon pihensz." },
-      { "id": "reggeli_gyogyszer", "start": "07:00", "end": "08:30", "theme": "theme-meds", "icon": "pillCheck", "canAcknowledge": true, "headline": "REGGELI GYÓGYSZER", "subtext": "Nézd meg a rekeszt! Ha benne van, vedd be." },
-      { "id": "hetvege_reggel", "start": "08:30", "end": "10:00", "theme": "theme-wait", "icon": "home", "headline": "MA SZOMBAT VAN", "subtext": "Ma nem mész a klubba, itthon pihensz." },
-      { "id": "nappal", "start": "10:00", "end": "19:00", "theme": "theme-wait", "icon": "rest", "headline": "MOST NINCS GYÓGYSZER", "subtext": "Minden rendben van." },
-      { "id": "este_atmenet", "start": "19:00", "end": "20:00", "theme": "theme-evening", "icon": "evening", "headline": "ESTE VAN", "subtext": "Nyugodt este van. Készülődsz a pihenéshez." }
+      {
+        "id": "ejszaka",
+        "start": "20:00",
+        "end": "04:00",
+        "theme": "theme-night",
+        "icon": "moon",
+        "headline": "ALUDJ NYUGODTAN",
+        "subtext": "Éjszaka van, mindenki alszik."
+      },
+      {
+        "id": "kora_reggel",
+        "start": "04:00",
+        "end": "07:00",
+        "theme": "theme-wait",
+        "icon": "rest",
+        "headline": "JÓ REGGELT",
+        "subtext": "Ma szombat van. Itthon pihensz."
+      },
+      {
+        "id": "reggeli_gyogyszer",
+        "start": "07:00",
+        "end": "08:30",
+        "theme": "theme-meds",
+        "icon": "pillCheck",
+        "canAcknowledge": true,
+        "headline": "REGGELI GYÓGYSZER",
+        "subtext": "Nézd meg a rekeszt! Ha benne van, vedd be."
+      },
+      {
+        "id": "hetvege_reggel",
+        "start": "08:30",
+        "end": "10:00",
+        "theme": "theme-wait",
+        "icon": "home",
+        "headline": "MA SZOMBAT VAN",
+        "subtext": "Ma nem mész a klubba, itthon pihensz."
+      },
+      {
+        "id": "nappal",
+        "start": "10:00",
+        "end": "19:00",
+        "theme": "theme-wait",
+        "icon": "rest",
+        "headline": "MOST NINCS GYÓGYSZER",
+        "subtext": "Minden rendben van."
+      },
+      {
+        "id": "este_atmenet",
+        "start": "19:00",
+        "end": "20:00",
+        "theme": "theme-evening",
+        "icon": "evening",
+        "headline": "ESTE VAN",
+        "subtext": "Nyugodt este van. Készülődsz a pihenéshez."
+      }
     ],
     "vasarnap": [
-      { "id": "ejszaka", "start": "20:00", "end": "04:00", "theme": "theme-night", "icon": "moon", "headline": "ALUDJ NYUGODTAN", "subtext": "Éjszaka van, mindenki alszik." },
-      { "id": "kora_reggel", "start": "04:00", "end": "07:00", "theme": "theme-wait", "icon": "rest", "headline": "JÓ REGGELT", "subtext": "Ma vasárnap van. Itthon pihensz." },
-      { "id": "reggeli_gyogyszer", "start": "07:00", "end": "08:30", "theme": "theme-meds", "icon": "pillCheck", "canAcknowledge": true, "headline": "REGGELI GYÓGYSZER", "subtext": "Nézd meg a rekeszt! Ha benne van, vedd be." },
-      { "id": "hetvege_reggel", "start": "08:30", "end": "10:00", "theme": "theme-wait", "icon": "home", "headline": "MA VASÁRNAP VAN", "subtext": "Ma nem mész a klubba, itthon pihensz." },
-      { "id": "nappal", "start": "10:00", "end": "19:00", "theme": "theme-wait", "icon": "rest", "headline": "MOST NINCS GYÓGYSZER", "subtext": "Minden rendben van." },
-      { "id": "este_atmenet", "start": "19:00", "end": "20:00", "theme": "theme-evening", "icon": "evening", "headline": "ESTE VAN", "subtext": "Nyugodt este van. Készülődsz a pihenéshez." }
+      {
+        "id": "ejszaka",
+        "start": "20:00",
+        "end": "04:00",
+        "theme": "theme-night",
+        "icon": "moon",
+        "headline": "ALUDJ NYUGODTAN",
+        "subtext": "Éjszaka van, mindenki alszik."
+      },
+      {
+        "id": "kora_reggel",
+        "start": "04:00",
+        "end": "07:00",
+        "theme": "theme-wait",
+        "icon": "rest",
+        "headline": "JÓ REGGELT",
+        "subtext": "Ma vasárnap van. Itthon pihensz."
+      },
+      {
+        "id": "reggeli_gyogyszer",
+        "start": "07:00",
+        "end": "08:30",
+        "theme": "theme-meds",
+        "icon": "pillCheck",
+        "canAcknowledge": true,
+        "headline": "REGGELI GYÓGYSZER",
+        "subtext": "Nézd meg a rekeszt! Ha benne van, vedd be."
+      },
+      {
+        "id": "hetvege_reggel",
+        "start": "08:30",
+        "end": "10:00",
+        "theme": "theme-wait",
+        "icon": "home",
+        "headline": "MA VASÁRNAP VAN",
+        "subtext": "Ma nem mész a klubba, itthon pihensz."
+      },
+      {
+        "id": "nappal",
+        "start": "10:00",
+        "end": "19:00",
+        "theme": "theme-wait",
+        "icon": "rest",
+        "headline": "MOST NINCS GYÓGYSZER",
+        "subtext": "Minden rendben van."
+      },
+      {
+        "id": "este_atmenet",
+        "start": "19:00",
+        "end": "20:00",
+        "theme": "theme-evening",
+        "icon": "evening",
+        "headline": "ESTE VAN",
+        "subtext": "Nyugodt este van. Készülődsz a pihenéshez."
+      }
     ]
   }
 }
