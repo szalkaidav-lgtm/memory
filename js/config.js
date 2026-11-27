@@ -19,7 +19,7 @@ export const DAY_PERIODS = [
   { start: 20, end: 24, label: "ÉJSZAKA" }
 ];
 
-export const ENABLE_ACK_BUTTON = false;
+export const ENABLE_ACK_BUTTON = true;
 
 export const TEST_MODE = {
   enabled: false,
