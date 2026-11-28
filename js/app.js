@@ -62,19 +62,21 @@ function registerOfflineWorker() {
   }
 }
 
+function forceVisualRecovery() {
+  ui.lastRenderKey = "";
+  updateScreen();
+  document.body.style.opacity = "0.999";
+  requestAnimationFrame(() => {
+    document.body.style.opacity = "";
+  });
+}
+
 function init() {
   initKioskGuard();
   registerOfflineWorker();
   testController.init();
   updateScreen();
 
-  document.addEventListener("visibilitychange", () => {
-    if (document.visibilityState === "visible") {
-      ui.lastRenderKey = "";
-      updateScreen();
-    }
-  });
-  
   syncSchedule();
   setInterval(updateScreen, REFRESH_INTERVAL_MS);
   setInterval(syncSchedule, SCHEDULE_SYNC_INTERVAL_MS);
@@ -82,6 +84,13 @@ function init() {
   if (!testController.isActive()) {
     telemetry.start();
   }
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible") {
+      forceVisualRecovery();
+    }
+  });
+  window.addEventListener("pageshow", forceVisualRecovery);
 }
 
 init();
