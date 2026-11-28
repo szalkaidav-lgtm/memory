@@ -27,8 +27,8 @@ export function markWindowAsAcknowledged(dateKey, windowId) {
   }
 }
 
-function isWindowAcknowledged(dateKey, windowId) {
-  if (!ENABLE_ACK_BUTTON) return false;
+function isWindowAcknowledged(dateKey, windowId, ackEnabled) {
+  if (!ackEnabled) return false;
   try {
     return localStorage.getItem(getAckStorageKey(dateKey, windowId)) === "true";
   } catch {
@@ -44,7 +44,14 @@ export function getCurrentScheduleState(timeInfo, scheduleData) {
     isTimeInWindow(timeInfo.totalMinutes, win.start, win.end)
   );
 
-  // 1. Naptári teljes napos szüneteltetés (kivéve az éjszakai alvást)
+  // Ha a schedule.json-ban be van állítva, az dönt; különben a config.js
+  const ackEnabled = scheduleData.enableAckButton !== undefined
+    ? Boolean(scheduleData.enableAckButton)
+    : ENABLE_ACK_BUTTON;
+
+  const ackOv = scheduleData.ackOverride || {};
+
+  // 1. Naptári teljes napos szüneteltetés (kivéve éjszaka)
   const isDisabledToday = Array.isArray(scheduleData.disabledDates) &&
     scheduleData.disabledDates.includes(timeInfo.dateKey);
 
@@ -53,7 +60,7 @@ export function getCurrentScheduleState(timeInfo, scheduleData) {
     return {
       id: "disabled_day",
       theme: ov.theme || "theme-wait",
-      icon: ov.icon || "rest",
+      icon: ov.icon || "clock",
       headline: ov.headline || "MINDEN RENDBEN VAN",
       subtext: ov.subtext || "Ma pihenőnap van.",
       showAckButton: false
@@ -64,14 +71,14 @@ export function getCurrentScheduleState(timeInfo, scheduleData) {
     return {
       id: "fallback",
       theme: "theme-wait",
-      icon: "rest",
+      icon: "clock",
       headline: "MOST NINCS GYÓGYSZER",
       subtext: "Minden rendben van.",
       showAckButton: false
     };
   }
 
-  // 2. "Klub zárva" naptári kivétel ellenőrzése
+  // 2. "Klub zárva" naptári kivétel
   const isClubClosedToday = Array.isArray(scheduleData.clubClosedDates) &&
     scheduleData.clubClosedDates.includes(timeInfo.dateKey);
 
@@ -80,27 +87,28 @@ export function getCurrentScheduleState(timeInfo, scheduleData) {
     return {
       id: "club_closed_today",
       theme: ov.theme || "theme-wait",
-      icon: ov.icon || "home",
+      icon: ov.icon || "house",
       headline: ov.headline || "MA NINCS KLUB",
       subtext: ov.subtext || "Ma itthon pihensz. Minden rendben van.",
       showAckButton: false
     };
   }
 
-  // 3. Opcionális gombnyomásos nyugtázás ellenőrzése
-  if (match.canAcknowledge && isWindowAcknowledged(timeInfo.dateKey, match.id)) {
+  // 3. Gombnyomás utáni képernyő (testreszabható az Editorból)
+  if (match.canAcknowledge && isWindowAcknowledged(timeInfo.dateKey, match.id, ackEnabled)) {
     return {
       id: `${match.id}_acked`,
-      theme: "theme-wait",
-      icon: "pillCheck",
-      headline: "GYÓGYSZER BEVÉVE",
-      subtext: "Minden rendben van.",
+      theme: ackOv.theme || "theme-wait",
+      icon: ackOv.icon || "circle-check",
+      headline: ackOv.headline || "GYÓGYSZER BEVÉVE",
+      subtext: ackOv.subtext || "Minden rendben van.",
       showAckButton: false
     };
   }
 
   return {
     ...match,
-    showAckButton: Boolean(ENABLE_ACK_BUTTON && match.canAcknowledge)
+    ackButtonText: ackOv.buttonText || "MÁR BEVETTEM",
+    showAckButton: Boolean(ackEnabled && match.canAcknowledge)
   };
 }
