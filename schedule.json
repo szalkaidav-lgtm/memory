@@ -1,4 +1,12 @@
 {
+  "enableAckButton": false,
+  "ackOverride": {
+    "buttonText": "MÁR BEVETTEM",
+    "theme": "theme-wait",
+    "icon": "circle-check",
+    "headline": "GYÓGYSZER BEVÉVE",
+    "subtext": "Minden rendben van."
+  },
   "clubClosedDates": [],
   "clubClosedOverride": {
     "theme": "theme-wait",
