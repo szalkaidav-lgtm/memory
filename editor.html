@@ -10,7 +10,7 @@
   <div class="tarolo">
     <header class="fejlec">
       <h1>Gondozói Üzenet-szerkesztő</h1>
-      <p>Itt állíthatod be a napi üzeneteket, a klubnapokat és a kivételes dátumokat.</p>
+      <p>Itt állíthatod be a napi üzeneteket, a gyógyszer-nyugtázó gombot, a klubnapokat és a kivételes dátumokat.</p>
     </header>
 
     <section class="kartya">
@@ -18,6 +18,7 @@
       <div class="nap-valaszto" id="nap-ful-sav"></div>
       <div class="eszközsor">
         <button type="button" class="gomb masodlagos" id="uj-sav-gomb">+ Új idősáv hozzáadása</button>
+        <button type="button" class="gomb" id="rendezes-gomb">⇅ Időrendbe rendezés</button>
         <button type="button" class="gomb figyelmeztetes" id="masolas-hetkoznap-gomb">
           Aktuális nap másolása minden hétköznapra (H–P)
         </button>
@@ -26,9 +27,39 @@
       <div id="sav-lista" class="sav-lista"></div>
     </section>
 
+    <section class="kartya">
+      <h2>2. Gyógyszer-nyugtázó gomb és a nyomás utáni kép</h2>
+      <label class="kapcsolo-sor">
+        <input type="checkbox" id="ack-global-enable">
+        <span>„Már bevettem” gomb megjelenítése a kijelzőn (azokban a sávokban, ahol alul be van pipálva)</span>
+      </label>
+      <div class="sav-elem" id="ack-beallitasok">
+        <div class="mezo">
+          <label>Gomb szövege</label>
+          <input type="text" id="ack-btn-text" placeholder="MÁR BEVETTEM">
+        </div>
+        <div class="mezo">
+          <label>Nyomás utáni színtéma</label>
+          <select id="ack-theme"></select>
+        </div>
+        <div class="mezo">
+          <label>Nyomás utáni ikon</label>
+          <input type="text" list="lucide-javaslatok" id="ack-icon">
+        </div>
+        <div class="mezo szeles">
+          <label>Nyomás utáni főcím</label>
+          <input type="text" id="ack-headline">
+        </div>
+        <div class="mezo szeles">
+          <label>Nyomás utáni alcím</label>
+          <input type="text" id="ack-subtext">
+        </div>
+      </div>
+    </section>
+
     <section class="kartya ket-oszlop">
       <div>
-        <h2>2. „Klub zárva” napok (hétköznapi tiltás)</h2>
+        <h2>3. „Klub zárva” napok (hétköznapi tiltás)</h2>
         <p class="sugo">Ha egy hétköznapon zárva van a klub, add hozzá a dátumot – aznap a kijelző az itthoni pihenős üzenetet mutatja.</p>
         <div class="datum-hozzaadas">
           <input type="date" id="klub-zarva-datum">
@@ -38,7 +69,7 @@
       </div>
 
       <div>
-        <h2>3. Teljes szüneteltetés (elutazás / kórház)</h2>
+        <h2>4. Teljes szüneteltetés (elutazás / kórház)</h2>
         <p class="sugo">Ezeken a napokon a gyógyszer- és klubüzenetek helyett csak nyugodt pihenőnap jelenik meg.</p>
         <div class="datum-hozzaadas">
           <input type="date" id="szunet-datum">
@@ -49,7 +80,7 @@
     </section>
 
     <section class="kartya">
-      <h2>4. Mentés és közzététel</h2>
+      <h2>5. Mentés és közzététel</h2>
       <div class="mentes-gombok">
         <button type="button" class="gomb elsodleges" id="letoltes-gomb">schedule.json letöltése</button>
         <button type="button" class="gomb masodlagos" id="masolas-gomb">Másolás vágólapra</button>
@@ -60,7 +91,7 @@
         <p class="sugo">Az itt megadott GitHub kulcs (Fine-grained Token, csak erre a repóra és csak Content írásra) kizárólag a te telefonod/géped böngészőjében mentődik el.</p>
         <div class="github-urlap">
           <input type="text" id="gh-owner" placeholder="GitHub felhasználónév (pl. szalkaidav-lgtm)">
-          <input type="text" id="gh-repo" placeholder="Repó neve (pl. emlekezteto)">
+          <input type="text" id="gh-repo" placeholder="Repó neve (pl. memory)">
           <input type="text" id="gh-branch" placeholder="Branch (pl. main)" value="main">
           <input type="password" id="gh-token" placeholder="GitHub Token (github_pat_...)">
           <button type="button" class="gomb elsodleges" id="gh-mentes-gomb">Közvetlen mentés GitHubra</button>
