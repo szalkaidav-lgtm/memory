@@ -31,8 +31,10 @@ html, body {
   text-align: center;
   gap: clamp(10px, 2.5vh, 24px);
   /* OLED Pixel Shift sima mozgása */
-  transform: translate(var(--oled-x, 0px), var(--oled-y, 0px));
-  transition: transform 2s ease;
+  position: relative;
+  left: var(--oled-x, 0px);
+  top: var(--oled-y, 0px);
+  transition: left 2s ease, top 2s ease;
 }
 
 .fejlec {
