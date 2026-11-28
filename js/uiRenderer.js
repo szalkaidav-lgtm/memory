@@ -45,8 +45,9 @@ export class UIRenderer {
     this.iconEl.innerHTML = FALLBACK_ICONS[iconName] || FALLBACK_ICONS.clock;
   }
 
-  render(timeInfo, scheduleState) {
-    const renderKey = `${timeInfo.dateKey}-${timeInfo.hour24}-${timeInfo.halfHourSlot}-${scheduleState.id}-${scheduleState.icon}-${scheduleState.headline}-${scheduleState.theme}-${scheduleState.showAckButton}`;
+render(timeInfo, scheduleState) {
+    const btnText = scheduleState.ackButtonText || "MÁR BEVETTEM";
+    const renderKey = `${timeInfo.dateKey}-${timeInfo.hour24}-${timeInfo.halfHourSlot}-${scheduleState.id}-${scheduleState.icon}-${scheduleState.headline}-${scheduleState.theme}-${scheduleState.showAckButton}-${btnText}`;
     if (this.lastRenderKey === renderKey) return;
     this.lastRenderKey = renderKey;
 
@@ -56,9 +57,11 @@ export class UIRenderer {
     this.headlineEl.textContent = scheduleState.headline;
     this.subtextEl.textContent = scheduleState.subtext;
 
+    this.ackBtnEl.textContent = btnText;
     this.ackBtnEl.classList.toggle("rejtett", !scheduleState.showAckButton);
 
     document.body.className = scheduleState.theme;
     document.body.dataset.hour = String(timeInfo.hour24);
   }
+
 }
