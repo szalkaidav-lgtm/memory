@@ -1,5 +1,5 @@
 {
-  "enableAckButton": false,
+  "enableAckButton": true,
   "ackOverride": {
     "buttonText": "MÁR BEVETTEM",
     "theme": "theme-wait",
@@ -24,15 +24,6 @@
   "days": {
     "hetfo": [
       {
-        "id": "ejszaka",
-        "start": "20:00",
-        "end": "04:00",
-        "theme": "theme-night",
-        "icon": "moon",
-        "headline": "ÉJSZAKA VAN, ALUDJ NYUGODTAN",
-        "subtext": "Éjszaka van, mindenki alszik."
-      },
-      {
         "id": "kora_reggel",
         "start": "04:00",
         "end": "05:00",
@@ -71,22 +62,14 @@
         "subtext": "Minden rendben van."
       },
       {
-        "id": "este_atmenet",
-        "start": "18:30",
-        "end": "20:00",
-        "theme": "theme-evening",
-        "icon": "sunset",
-        "headline": "ESTE VAN",
-        "subtext": "Nyugodt este van. Készülődsz a pihenéshez."
-      },
-      {
         "id": "sav_1795816562304",
         "start": "11:30",
         "end": "12:30",
         "theme": "theme-meds",
         "icon": "pill",
         "headline": "EBÉD, VEDD BE A GYÓGYSZERT",
-        "subtext": "Minden rendben van."
+        "subtext": "Minden rendben van.",
+        "canAcknowledge": true
       },
       {
         "id": "sav_1795816568047",
@@ -105,19 +88,28 @@
         "icon": "clock",
         "headline": "KÉSZÍTSD A VACSORÁDAT",
         "subtext": "Minden rendben van."
+      },
+      {
+        "id": "este_atmenet",
+        "start": "18:30",
+        "end": "20:00",
+        "theme": "theme-evening",
+        "icon": "sunset",
+        "headline": "ESTE VAN",
+        "subtext": "Nyugodt este van. Készülődsz a pihenéshez."
+      },
+      {
+        "id": "ejszaka",
+        "start": "20:00",
+        "end": "04:00",
+        "theme": "theme-night",
+        "icon": "moon",
+        "headline": "ÉJSZAKA VAN, ALUDJ NYUGODTAN",
+        "subtext": "Éjszaka van, mindenki alszik."
       }
     ],
     "kedd": [
       {
-        "id": "ejszaka",
-        "start": "20:00",
-        "end": "04:00",
-        "theme": "theme-night",
-        "icon": "moon",
-        "headline": "ÉJSZAKA VAN, ALUDJ NYUGODTAN",
-        "subtext": "Éjszaka van, mindenki alszik."
-      },
-      {
         "id": "kora_reggel",
         "start": "04:00",
         "end": "05:00",
@@ -156,22 +148,14 @@
         "subtext": "Minden rendben van."
       },
       {
-        "id": "este_atmenet",
-        "start": "18:30",
-        "end": "20:00",
-        "theme": "theme-evening",
-        "icon": "sunset",
-        "headline": "ESTE VAN",
-        "subtext": "Nyugodt este van. Készülődsz a pihenéshez."
-      },
-      {
         "id": "sav_1795816562304",
         "start": "11:30",
         "end": "12:30",
         "theme": "theme-meds",
         "icon": "pill",
         "headline": "EBÉD, VEDD BE A GYÓGYSZERT",
-        "subtext": "Minden rendben van."
+        "subtext": "Minden rendben van.",
+        "canAcknowledge": true
       },
       {
         "id": "sav_1795816568047",
@@ -190,19 +174,28 @@
         "icon": "clock",
         "headline": "KÉSZÍTSD A VACSORÁDAT",
         "subtext": "Minden rendben van."
+      },
+      {
+        "id": "este_atmenet",
+        "start": "18:30",
+        "end": "20:00",
+        "theme": "theme-evening",
+        "icon": "sunset",
+        "headline": "ESTE VAN",
+        "subtext": "Nyugodt este van. Készülődsz a pihenéshez."
+      },
+      {
+        "id": "ejszaka",
+        "start": "20:00",
+        "end": "04:00",
+        "theme": "theme-night",
+        "icon": "moon",
+        "headline": "ÉJSZAKA VAN, ALUDJ NYUGODTAN",
+        "subtext": "Éjszaka van, mindenki alszik."
       }
     ],
     "szerda": [
       {
-        "id": "ejszaka",
-        "start": "20:00",
-        "end": "04:00",
-        "theme": "theme-night",
-        "icon": "moon",
-        "headline": "ÉJSZAKA VAN, ALUDJ NYUGODTAN",
-        "subtext": "Éjszaka van, mindenki alszik."
-      },
-      {
         "id": "kora_reggel",
         "start": "04:00",
         "end": "05:00",
@@ -241,22 +234,14 @@
         "subtext": "Minden rendben van."
       },
       {
-        "id": "este_atmenet",
-        "start": "18:30",
-        "end": "20:00",
-        "theme": "theme-evening",
-        "icon": "sunset",
-        "headline": "ESTE VAN",
-        "subtext": "Nyugodt este van. Készülődsz a pihenéshez."
-      },
-      {
         "id": "sav_1795816562304",
         "start": "11:30",
         "end": "12:30",
         "theme": "theme-meds",
         "icon": "pill",
         "headline": "EBÉD, VEDD BE A GYÓGYSZERT",
-        "subtext": "Minden rendben van."
+        "subtext": "Minden rendben van.",
+        "canAcknowledge": true
       },
       {
         "id": "sav_1795816568047",
@@ -275,19 +260,28 @@
         "icon": "clock",
         "headline": "KÉSZÍTSD A VACSORÁDAT",
         "subtext": "Minden rendben van."
+      },
+      {
+        "id": "este_atmenet",
+        "start": "18:30",
+        "end": "20:00",
+        "theme": "theme-evening",
+        "icon": "sunset",
+        "headline": "ESTE VAN",
+        "subtext": "Nyugodt este van. Készülődsz a pihenéshez."
+      },
+      {
+        "id": "ejszaka",
+        "start": "20:00",
+        "end": "04:00",
+        "theme": "theme-night",
+        "icon": "moon",
+        "headline": "ÉJSZAKA VAN, ALUDJ NYUGODTAN",
+        "subtext": "Éjszaka van, mindenki alszik."
       }
     ],
     "csutortok": [
       {
-        "id": "ejszaka",
-        "start": "20:00",
-        "end": "04:00",
-        "theme": "theme-night",
-        "icon": "moon",
-        "headline": "ÉJSZAKA VAN, ALUDJ NYUGODTAN",
-        "subtext": "Éjszaka van, mindenki alszik."
-      },
-      {
         "id": "kora_reggel",
         "start": "04:00",
         "end": "05:00",
@@ -326,22 +320,14 @@
         "subtext": "Minden rendben van."
       },
       {
-        "id": "este_atmenet",
-        "start": "18:30",
-        "end": "20:00",
-        "theme": "theme-evening",
-        "icon": "sunset",
-        "headline": "ESTE VAN",
-        "subtext": "Nyugodt este van. Készülődsz a pihenéshez."
-      },
-      {
         "id": "sav_1795816562304",
         "start": "11:30",
         "end": "12:30",
         "theme": "theme-meds",
         "icon": "pill",
         "headline": "EBÉD, VEDD BE A GYÓGYSZERT",
-        "subtext": "Minden rendben van."
+        "subtext": "Minden rendben van.",
+        "canAcknowledge": true
       },
       {
         "id": "sav_1795816568047",
@@ -360,19 +346,28 @@
         "icon": "clock",
         "headline": "KÉSZÍTSD A VACSORÁDAT",
         "subtext": "Minden rendben van."
+      },
+      {
+        "id": "este_atmenet",
+        "start": "18:30",
+        "end": "20:00",
+        "theme": "theme-evening",
+        "icon": "sunset",
+        "headline": "ESTE VAN",
+        "subtext": "Nyugodt este van. Készülődsz a pihenéshez."
+      },
+      {
+        "id": "ejszaka",
+        "start": "20:00",
+        "end": "04:00",
+        "theme": "theme-night",
+        "icon": "moon",
+        "headline": "ÉJSZAKA VAN, ALUDJ NYUGODTAN",
+        "subtext": "Éjszaka van, mindenki alszik."
       }
     ],
     "pentek": [
       {
-        "id": "ejszaka",
-        "start": "20:00",
-        "end": "04:00",
-        "theme": "theme-night",
-        "icon": "moon",
-        "headline": "ÉJSZAKA VAN, ALUDJ NYUGODTAN",
-        "subtext": "Éjszaka van, mindenki alszik."
-      },
-      {
         "id": "kora_reggel",
         "start": "04:00",
         "end": "05:00",
@@ -411,22 +406,14 @@
         "subtext": "Minden rendben van."
       },
       {
-        "id": "este_atmenet",
-        "start": "18:30",
-        "end": "20:00",
-        "theme": "theme-evening",
-        "icon": "sunset",
-        "headline": "ESTE VAN",
-        "subtext": "Nyugodt este van. Készülődsz a pihenéshez."
-      },
-      {
         "id": "sav_1795816562304",
         "start": "11:30",
         "end": "12:30",
         "theme": "theme-meds",
         "icon": "pill",
         "headline": "EBÉD, VEDD BE A GYÓGYSZERT",
-        "subtext": "Minden rendben van."
+        "subtext": "Minden rendben van.",
+        "canAcknowledge": true
       },
       {
         "id": "sav_1795816568047",
@@ -445,18 +432,27 @@
         "icon": "clock",
         "headline": "KÉSZÍTSD A VACSORÁDAT",
         "subtext": "Minden rendben van."
-      }
-    ],
-    "szombat": [
+      },
+      {
+        "id": "este_atmenet",
+        "start": "18:30",
+        "end": "20:00",
+        "theme": "theme-evening",
+        "icon": "sunset",
+        "headline": "ESTE VAN",
+        "subtext": "Nyugodt este van. Készülődsz a pihenéshez."
+      },
       {
         "id": "ejszaka",
         "start": "20:00",
-        "end": "05:00",
+        "end": "04:00",
         "theme": "theme-night",
         "icon": "moon",
         "headline": "ÉJSZAKA VAN, ALUDJ NYUGODTAN",
         "subtext": "Éjszaka van, mindenki alszik."
-      },
+      }
+    ],
+    "szombat": [
       {
         "id": "kora_reggel",
         "start": "05:00",
@@ -492,16 +488,8 @@
         "theme": "theme-meds",
         "icon": "pill",
         "headline": "EBÉD, VEDD BE A GYÓGYSZERT",
-        "subtext": "Nézd meg a rekeszt! Ha benne van, vedd be."
-      },
-      {
-        "id": "este_atmenet",
-        "start": "18:30",
-        "end": "20:00",
-        "theme": "theme-evening",
-        "icon": "sunset",
-        "headline": "ESTE VAN",
-        "subtext": "Nyugodt este van. Készülődsz a pihenéshez."
+        "subtext": "Nézd meg a rekeszt! Ha benne van, vedd be.",
+        "canAcknowledge": true
       },
       {
         "id": "sav_1795815709113",
@@ -520,9 +508,16 @@
         "icon": "clock",
         "headline": "KÉSZÍTSD A VACSORÁDAT",
         "subtext": "Minden rendben van."
-      }
-    ],
-    "vasarnap": [
+      },
+      {
+        "id": "este_atmenet",
+        "start": "18:30",
+        "end": "20:00",
+        "theme": "theme-evening",
+        "icon": "sunset",
+        "headline": "ESTE VAN",
+        "subtext": "Nyugodt este van. Készülődsz a pihenéshez."
+      },
       {
         "id": "ejszaka",
         "start": "20:00",
@@ -531,7 +526,9 @@
         "icon": "moon",
         "headline": "ÉJSZAKA VAN, ALUDJ NYUGODTAN",
         "subtext": "Éjszaka van, mindenki alszik."
-      },
+      }
+    ],
+    "vasarnap": [
       {
         "id": "kora_reggel",
         "start": "05:00",
@@ -567,7 +564,27 @@
         "theme": "theme-meds",
         "icon": "pill",
         "headline": "EBÉD, VEDD BE A GYÓGYSZERT",
-        "subtext": "Nézd meg a rekeszt! Ha benne van, vedd be."
+        "subtext": "Nézd meg a rekeszt! Ha benne van, vedd be.",
+        "canAcknowledge": true
+      },
+      {
+        "id": "sav_1795816163460",
+        "start": "12:30",
+        "end": "17:00",
+        "theme": "theme-wait",
+        "icon": "clock",
+        "headline": "MA VASÁRNAP VAN",
+        "subtext": "Minden rendben van.",
+        "canAcknowledge": false
+      },
+      {
+        "id": "sav_1795816164108",
+        "start": "17:00",
+        "end": "18:30",
+        "theme": "theme-wait",
+        "icon": "clock",
+        "headline": "KÉSZÍTSD A VACSORÁDAT",
+        "subtext": "Minden rendben van."
       },
       {
         "id": "este_atmenet",
@@ -579,22 +596,13 @@
         "subtext": "Nyugodt este van. Készülődsz a pihenéshez."
       },
       {
-        "id": "sav_1795816163460",
-        "start": "12:30",
-        "end": "17:00",
-        "theme": "theme-wait",
-        "icon": "clock",
-        "headline": "MA VASÁRNAP VAN",
-        "subtext": "Minden rendben van."
-      },
-      {
-        "id": "sav_1795816164108",
-        "start": "17:00",
-        "end": "18:30",
-        "theme": "theme-wait",
-        "icon": "clock",
-        "headline": "KÉSZÍTSD A VACSORÁDAT",
-        "subtext": "Minden rendben van."
+        "id": "ejszaka",
+        "start": "20:00",
+        "end": "05:00",
+        "theme": "theme-night",
+        "icon": "moon",
+        "headline": "ÉJSZAKA VAN, ALUDJ NYUGODTAN",
+        "subtext": "Éjszaka van, mindenki alszik."
       }
     ]
   }
