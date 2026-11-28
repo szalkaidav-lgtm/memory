@@ -83,6 +83,9 @@ body {
   font-weight: 600;
 }
 
+.kapcsolo-sor { display: flex; align-items: center; gap: 10px; font-weight: 700; cursor: pointer; }
+.kapcsolo-sor input { width: 20px; height: 20px; }
+
 .github-doboz { border-top: 1px solid #e2e8f0; padding-top: 12px; }
 .github-doboz summary { cursor: pointer; font-weight: 700; color: #1e3a5f; }
 .github-urlap { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; max-width: 480px; }
