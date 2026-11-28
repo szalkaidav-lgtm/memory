@@ -36,6 +36,19 @@ function timeToMinutes(str) {
   return h * 60 + m;
 }
 
+function sortWindowsChronologically(windows) {
+  windows.sort((a, b) => {
+    const diff = timeToMinutes(a.start) - timeToMinutes(b.start);
+    return diff !== 0 ? diff : timeToMinutes(a.end) - timeToMinutes(b.end);
+  });
+}
+
+function sortAllDays() {
+  Object.values(scheduleData.days || {}).forEach(windows => {
+    if (Array.isArray(windows)) sortWindowsChronologically(windows);
+  });
+}
+
 function generateTimeOptions(selected) {
   let html = "";
   for (let h = 0; h < 24; h++) {
@@ -135,6 +148,7 @@ function renderWindows() {
       </div>
       <div class="mezo">
         <label><input type="checkbox" data-field="isClubWindow" ${w.isClubWindow ? "checked" : ""}> Klubos sáv</label>
+        <label><input type="checkbox" data-field="canAcknowledge" ${w.canAcknowledge ? "checked" : ""}> Bevettem gomb</label>
       </div>
       <div>
         <button type="button" class="gomb torles" data-delete="${idx}">Törlés</button>
@@ -164,6 +178,21 @@ function renderWindows() {
   });
 }
 
+function renderAckSettings() {
+  const ov = scheduleData.ackOverride;
+  document.getElementById("ack-global-enable").checked = Boolean(scheduleData.enableAckButton);
+  document.getElementById("ack-btn-text").value = ov.buttonText || "MÁR BEVETTEM";
+
+  const themeSelect = document.getElementById("ack-theme");
+  themeSelect.innerHTML = THEMES.map(t =>
+    `<option value="${t.value}" ${t.value === (ov.theme || "theme-wait") ? "selected" : ""}>${t.label}</option>`
+  ).join("");
+
+  document.getElementById("ack-icon").value = ov.icon || "circle-check";
+  document.getElementById("ack-headline").value = ov.headline || "GYÓGYSZER BEVÉVE";
+  document.getElementById("ack-subtext").value = ov.subtext || "Minden rendben van.";
+}
+
 function renderDateLists() {
   const renderList = (ulId, datesArray) => {
     const ul = document.getElementById(ulId);
@@ -187,6 +216,7 @@ function renderDateLists() {
 function renderAll() {
   renderDayTabs();
   renderWindows();
+  renderAckSettings();
   renderDateLists();
 }
 
@@ -197,49 +227,75 @@ function toUtf8Base64(str) {
   return btoa(binary);
 }
 
+async function fetchLatestSha(owner, repo, branch, token) {
+  const apiUrl = `https://api.github.com/repos/${owner}/${repo}/contents/schedule.json?ref=${branch}`;
+  const getRes = await fetch(apiUrl, {
+    cache: "no-store",
+    headers: {
+      Authorization: `Bearer ${token}`,
+      Accept: "application/vnd.github+json"
+    }
+  });
+  if (!getRes.ok) throw new Error(`Lekérési hiba (${getRes.status})`);
+  const fileInfo = await getRes.json();
+  return fileInfo.sha;
+}
+
+async function putScheduleFile(owner, repo, branch, token, jsonText, sha) {
+  return fetch(`https://api.github.com/repos/${owner}/${repo}/contents/schedule.json`, {
+    method: "PUT",
+    cache: "no-store",
+    headers: {
+      Authorization: `Bearer ${token}`,
+      Accept: "application/vnd.github+json",
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      message: "Napirend frissítése a gondozói szerkesztőből",
+      content: toUtf8Base64(jsonText),
+      sha,
+      branch
+    })
+  });
+}
+
 async function saveToGitHub() {
   const owner = document.getElementById("gh-owner").value.trim();
   const repo = document.getElementById("gh-repo").value.trim();
   const branch = document.getElementById("gh-branch").value.trim() || "main";
   const token = document.getElementById("gh-token").value.trim();
   const statusEl = document.getElementById("gh-allapot");
+  const saveBtn = document.getElementById("gh-mentes-gomb");
 
   if (!owner || !repo || !token) {
     statusEl.textContent = "Kérlek töltsd ki a felhasználónevet, repó nevet és a tokent!";
     return;
   }
 
+  sortAllDays();
+  renderWindows();
+
   localStorage.setItem(GH_STORAGE_KEY, JSON.stringify({ owner, repo, branch, token }));
+  saveBtn.disabled = true;
   statusEl.textContent = "Mentés folyamatban...";
 
   try {
-    const apiUrl = `https://api.github.com/repos/${owner}/${repo}/contents/schedule.json?ref=${branch}`;
-    const getRes = await fetch(apiUrl, {
-      headers: { Authorization: `Bearer ${token}`, Accept: "application/vnd.github+json" }
-    });
-    if (!getRes.ok) throw new Error(`Lekérési hiba (${getRes.status})`);
-    const fileInfo = await getRes.json();
-
     const jsonText = JSON.stringify(scheduleData, null, 2);
-    const putRes = await fetch(`https://api.github.com/repos/${owner}/${repo}/contents/schedule.json`, {
-      method: "PUT",
-      headers: {
-        Authorization: `Bearer ${token}`,
-        Accept: "application/vnd.github+json",
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({
-        message: "Napirend frissítése a gondozói szerkesztőből",
-        content: toUtf8Base64(jsonText),
-        sha: fileInfo.sha,
-        branch
-      })
-    });
+    let sha = await fetchLatestSha(owner, repo, branch, token);
+    let putRes = await putScheduleFile(owner, repo, branch, token, jsonText, sha);
+
+    if (putRes.status === 409) {
+      await new Promise(r => setTimeout(r, 500));
+      sha = await fetchLatestSha(owner, repo, branch, token);
+      putRes = await putScheduleFile(owner, repo, branch, token, jsonText, sha);
+    }
 
     if (!putRes.ok) throw new Error(`Mentési hiba (${putRes.status})`);
-    statusEl.textContent = "Sikeres mentés a GitHubra! A tablet hamarosan frissül.";
+    statusEl.textContent = "Sikeres mentés a GitHubra! (A GitHub Pages ~1 perc alatt frissül.)";
   } catch (err) {
     statusEl.textContent = `Hiba történt: ${err.message}`;
+  } finally {
+    saveBtn.disabled = false;
   }
 }
 
@@ -254,6 +310,16 @@ async function init() {
 
   scheduleData.clubClosedDates = scheduleData.clubClosedDates || [];
   scheduleData.disabledDates = scheduleData.disabledDates || [];
+  scheduleData.ackOverride = scheduleData.ackOverride || {
+    buttonText: "MÁR BEVETTEM",
+    theme: "theme-wait",
+    icon: "circle-check",
+    headline: "GYÓGYSZER BEVÉVE",
+    subtext: "Minden rendben van."
+  };
+
+  // Betöltéskor automatikusan időrendbe rendezi az összes napot
+  sortAllDays();
 
   try {
     const savedGh = JSON.parse(localStorage.getItem(GH_STORAGE_KEY) || "{}");
@@ -276,12 +342,38 @@ async function init() {
     renderWindows();
   });
 
+  document.getElementById("rendezes-gomb").addEventListener("click", () => {
+    sortWindowsChronologically(scheduleData.days[activeDayKey]);
+    renderWindows();
+  });
+
   document.getElementById("masolas-hetkoznap-gomb").addEventListener("click", () => {
+    sortWindowsChronologically(scheduleData.days[activeDayKey]);
     const source = scheduleData.days[activeDayKey];
     ["hetfo", "kedd", "szerda", "csutortok", "pentek"].forEach(k => {
       scheduleData.days[k] = JSON.parse(JSON.stringify(source));
     });
     alert("Az aktuális nap beosztása átmásolva Hétfőtől Péntekig!");
+  });
+
+  // Nyugtázó gomb és nyomás utáni kép eseménykezelői
+  document.getElementById("ack-global-enable").addEventListener("change", (e) => {
+    scheduleData.enableAckButton = e.target.checked;
+  });
+  document.getElementById("ack-btn-text").addEventListener("change", (e) => {
+    scheduleData.ackOverride.buttonText = e.target.value.trim() || "MÁR BEVETTEM";
+  });
+  document.getElementById("ack-theme").addEventListener("change", (e) => {
+    scheduleData.ackOverride.theme = e.target.value;
+  });
+  document.getElementById("ack-icon").addEventListener("change", (e) => {
+    scheduleData.ackOverride.icon = e.target.value.trim() || "circle-check";
+  });
+  document.getElementById("ack-headline").addEventListener("change", (e) => {
+    scheduleData.ackOverride.headline = e.target.value.trim();
+  });
+  document.getElementById("ack-subtext").addEventListener("change", (e) => {
+    scheduleData.ackOverride.subtext = e.target.value.trim();
   });
 
   document.getElementById("klub-zarva-hozzaad").addEventListener("click", () => {
@@ -301,6 +393,8 @@ async function init() {
   });
 
   document.getElementById("letoltes-gomb").addEventListener("click", () => {
+    sortAllDays();
+    renderWindows();
     const blob = new Blob([JSON.stringify(scheduleData, null, 2)], { type: "application/json" });
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
@@ -309,6 +403,8 @@ async function init() {
   });
 
   document.getElementById("masolas-gomb").addEventListener("click", async () => {
+    sortAllDays();
+    renderWindows();
     try {
       await navigator.clipboard.writeText(JSON.stringify(scheduleData, null, 2));
       alert("A kész schedule.json vágólapra másolva!");
