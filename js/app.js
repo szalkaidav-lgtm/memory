@@ -68,6 +68,13 @@ function init() {
   testController.init();
   updateScreen();
 
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible") {
+      ui.lastRenderKey = "";
+      updateScreen();
+    }
+  });
+  
   syncSchedule();
   setInterval(updateScreen, REFRESH_INTERVAL_MS);
   setInterval(syncSchedule, SCHEDULE_SYNC_INTERVAL_MS);
