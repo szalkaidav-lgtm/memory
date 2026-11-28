@@ -44,4 +44,10 @@ export function initKioskGuard() {
       requestWakeLock();
     }
   });
+  // Vissza gomb elnyelése böngészőn belül (első véletlen nyomásnál megfogja)
+  window.history.pushState({ kiosk: true }, "", window.location.href);
+  window.addEventListener("popstate", () => {
+    window.history.pushState({ kiosk: true }, "", window.location.href);
+  });
+  
 }
