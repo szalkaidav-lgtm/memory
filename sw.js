@@ -1,4 +1,4 @@
-const CACHE_NAME = "gyogyszer-ora-v13";
+const CACHE_NAME = "gyogyszer-ora-v14";
 const ASSETS = [
   "./",
   "./index.html",
